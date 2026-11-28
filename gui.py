@@ -1,12 +1,14 @@
 from pathlib import Path
 import tkinter as tk
-from tkinter import filedialog
+from tkinter import filedialog, messagebox
 from predict_file import analyze_file
 
 ROOT = Path(__file__).resolve().parent
 
 root = tk.Tk()
 root.title("Rulman Arıza Kontrolü")
+root.minsize(480, 280)
+
 
 folder_icon = tk.PhotoImage(file=ROOT / "assets" / "open-folder.png")
 
@@ -33,9 +35,39 @@ def open_file():
         file_entry.insert(0, Path(filepath).name)
         file_entry.config(state="readonly")
 
-def analyze(path):
-    pass
+result_label = tk.Label(
+    root,
+    text="",
+    justify="left",
+    anchor="w",
+    font=("Segoe UI", 12),
+)
 
+result_label.grid(row=2, column=0, columnspan=3, padx=8, pady=8, sticky="w")
+
+def analyze():
+    if not selected_file_path:
+        messagebox.showwarning("Uyarı", "Lütfen önce bir .mat dosyası seçiniz.")
+        return
+
+    try:
+        result = analyze_file(selected_file_path)
+        lines = [
+            f"Dosya                   : {result['file_name']}",
+            f"Sağlıksız pencere oranı : %{result['percent']:.1f}",
+            f"Seviye                  : {result['level']}"
+        ]
+
+        if result["fault_name"] is not None:
+            lines.append(
+                f"En olası arıza türü     : {result['fault_name']} "
+                f"[sağlıksız pencerelerdeki payı: %{result['fault_share']:.1f}]"
+            )
+
+        result_label.config(text="\n".join(lines))
+
+    except Exception as exc:
+        messagebox.showerror("Hata", str(exc))
 
 
 #programın tam ortada açılması için
@@ -55,7 +87,7 @@ my_btn.grid(row=0, column=2, padx=4, pady=8)
 analyze_btn = tk.Button(
     root,
     text="Analyze File",
-    command=lambda: analyze(selected_file_path),
+    command=analyze,
     bg="#008CBA",
     fg="white",
     activebackground="#1e4e8c",
@@ -65,8 +97,8 @@ analyze_btn = tk.Button(
     height=2,
     relief="flat",
 )
-analyze_btn.grid(row=1, column=1, padx=4, pady=8)
 
+analyze_btn.grid(row=1, column=1, padx=4, pady=8)
 
 center(root)
 root.mainloop()
