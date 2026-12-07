@@ -4,7 +4,7 @@ rem feng run dosya.mat    -> dosyayi dogrudan analiz eder
 setlocal
 set "ROOT=%~dp0"
 set "PY=%ROOT%.venv\Scripts\python.exe"
-set "SCRIPT=%ROOT%predict_file.py"
+set "SCRIPT=%ROOT%main.py"
 
 if /i not "%~1"=="run" goto usage
 

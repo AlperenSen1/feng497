@@ -94,6 +94,12 @@ Bu son satır sadece seviye **"Olası arıza"** veya daha yüksekse görünür.
 | Dosya bulunamadı | Dosyayı siyah pencereye yeniden sürükleyip bırakın. |
 | Dosyayla ilgili başka bir hata | Bu program yalnızca rulman titreşim kaydı olan `.mat` dosyalarını okuyabilir. Başka bir dosya deneyin. |
 
+## Tespit edilen sorun: Normal_2 dosyası
+
+`Normal_2` dosyasında (sitedeki adıyla `99.mat`) bir problem tespit edildi. Dosyanın içinde iki ayrı kayıt var ve ilk sıradaki kayıt, `Normal_1` dosyasındaki kaydın birebir aynısı. Program ilk kaydı okuduğu için `Normal_2` için gösterilen sonuç aslında `Normal_1` kaydına aittir.
+
+Bu sorun henüz düzeltilmedi. Kullandığımız diğer 39 dosyada bu durum yok.
+
 ## Kaynaklar
 
 Bu program, Case Western Reserve University'nin rulman titreşim verisi ve Lowdown Labs'in FELA-PdM yapay zekâ modeli ile çalışır. Ticari amaçla kullanılamaz.
