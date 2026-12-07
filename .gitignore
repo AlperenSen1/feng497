@@ -8,3 +8,12 @@ data/
 
 # FELA-PdM modeli (Hugging Face'ten indirilir)
 fela-pdm/
+
+# IDE ve editör dosyaları
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# Sistem ve geçici dosyalar
+Thumbs.db
+*.mat
