@@ -15,8 +15,11 @@ BATCH = 64          # modele aynı anda verilen pencere sayısı
 @cache
 def get_model():
     """Modeli ilk çağrıda yükler, sonraki çağrılarda aynı modeli döndürür."""
-    return load_model(str(MODEL_DIR), variant="cwru")
-
+    model = load_model(str(MODEL_DIR), variant="cwru")
+    tuned = MODEL_DIR / "cwru_noisy_finetuned.pt"
+    if tuned.is_file():
+        model.load_state_dict(torch.load(tuned, map_location="cpu")["model"])
+    return model
 
 def predict_windows(model, windows):
     """Her pencere için modelin seçtiği sınıf numarasını döndürür."""
