@@ -16,7 +16,7 @@ BATCH = 64          # modele aynı anda verilen pencere sayısı
 def get_model():
     """Modeli ilk çağrıda yükler, sonraki çağrılarda aynı modeli döndürür."""
     model = load_model(str(MODEL_DIR), variant="cwru")
-    tuned = MODEL_DIR / "cwru_noisy_finetuned.pt"
+    tuned = MODEL_DIR / "cwru_noisy_finetuned_full.pt"
     if tuned.is_file():
         model.load_state_dict(torch.load(tuned, map_location="cpu")["model"])
     return model
