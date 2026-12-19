@@ -7,7 +7,8 @@ __pycache__/
 data/
 
 # FELA-PdM modeli (Hugging Face'ten indirilir)
-fela-pdm/
+fela-pdm/*
+!fela-pdm/cwru_noisy_finetuned.pt
 
 # IDE ve editör dosyaları
 .idea/
